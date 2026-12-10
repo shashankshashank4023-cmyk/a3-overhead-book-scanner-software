@@ -11,6 +11,10 @@ Engineered for real-world archival environments, the pipeline eliminates common 
 
 ![Workstation GUI Preview](docs/gui_preview.png)
 
+### How the Pipeline Works (End-to-End Visual Walkthrough)
+
+![End-to-End CV Pipeline](docs/workflow_preview.png)
+
 ### Core Engineering Capabilities
 - **High-Throughput 4K UVC Pipeline**: Dynamic Windows DirectShow enumeration (`pygrabber`), deterministic `MJPG` FOURCC negotiation prior to `3840×2160 @ 30fps`, single-owner UVC property dispatch (`Auto Focus`, `Focus`, `Auto Exposure`, `Exposure`), and lock-free `LatestFrameSlot` buffering.
 - **Resilient Boundary & Spine Detection**: Multi-stage CIE `LAB` preprocessing, morphological closing to suppress ruled ledger grids, border-chroma separation for low-contrast desks, Huber-fitted sub-pixel corner refinement, and central luminance-valley book gutter detection.
