@@ -15,6 +15,11 @@ Engineered for real-world archival environments, the pipeline eliminates common 
 
 ![End-to-End CV Pipeline](docs/workflow_preview.png)
 
+1. **Live 4K Capture & Detection (`camera_manager.py`, `vision_processor.py`):** Negotiates `MJPG` at `3840×2160 @ 30fps` in a lock-free `QThread`. Multi-stage CIE `LAB` + morphological closing suppresses ruled ledger gridlines and desk clutter to locate the 4 outer corners (`detect_document_corners`) and center binding gutter (`detect_book_spine`).
+2. **Perspective Dewarp & LAB Flat-Field Normalization (`warp_document`, `normalize_illumination`):** Flattens perspective skew via 4-point homography (`INTER_CUBIC`) and removes uneven overhead lamp falloff and corner shadows in `LAB` space while preserving ink and rubber stamp saturation.
+3. **Enhancement Modes (`enhance_document`):** Supports **Archival Color** (flat-field + subtle unsharp masking), **Clean Grayscale** (bilateral denoised + contrast stretched), and **High-Contrast B&W** (vectorized Sauvola adaptive local thresholding).
+4. **Gutter-Trimmed Split & 300 DPI Lossless PDF (`split_spread`, `session_manager.py`, `pdf_builder.py`):** Trims the central binding crease (`gutter_trim_px`), persists **Left** and **Right** pages sequentially into a crash-safe WAL SQLite + lossless PNG session, and embeds them via `img2pdf` at exact `A3` (`297×420 mm`) or `A4` (`210×297 mm`) `300 DPI` physical scale.
+
 ### Core Engineering Capabilities
 - **High-Throughput 4K UVC Pipeline**: Dynamic Windows DirectShow enumeration (`pygrabber`), deterministic `MJPG` FOURCC negotiation prior to `3840×2160 @ 30fps`, single-owner UVC property dispatch (`Auto Focus`, `Focus`, `Auto Exposure`, `Exposure`), and lock-free `LatestFrameSlot` buffering.
 - **Resilient Boundary & Spine Detection**: Multi-stage CIE `LAB` preprocessing, morphological closing to suppress ruled ledger grids, border-chroma separation for low-contrast desks, Huber-fitted sub-pixel corner refinement, and central luminance-valley book gutter detection.
