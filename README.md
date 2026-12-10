@@ -5,16 +5,31 @@
 ![OpenCV](https://img.shields.io/badge/CV-OpenCV%204.10%2B-5C3EE8)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-A production-ready Windows 10/11 PySide6 desktop application for digitizing physical A3 service registers and open two-page ledger spreads using an overhead-mounted 4K USB UVC webcam.
+A production-grade Windows 10/11 desktop workstation built with **PySide6 (Qt 6)** and **OpenCV** for high-throughput archival digitization of physical A3 service registers, bound ledgers, and two-page spreads using overhead-mounted 4K USB UVC cameras.
+
+Engineered for real-world archival environments, the pipeline eliminates common overhead scanning failures—including USB 3.0 YUY2 bandwidth bottlenecks, uneven lamp falloff, curved spine shadows, glossy glare, and internal ledger gridline interference—while maintaining a lock-free 30 FPS operator preview.
 
 ![Workstation GUI Preview](docs/gui_preview.png)
 
-### Key Capabilities
-- **4K MJPG UVC Hardware Pipeline**: Dynamic DirectShow enumeration (`pygrabber`), `MJPG` FOURCC negotiation before `3840×2160 @ 30fps`, single-owner UVC focus/exposure thread dispatch, and lock-free `LatestFrameSlot`.
-- **Automatic A3 Boundary & Spine Detection**: Multi-stage CIE LAB + morphological closing + border-chroma segmentation, Huber sub-pixel corner refinement, and luminance-valley book gutter detection.
-- **Interactive Precision Canvas**: Draggable 4-corner handles with a live `3.5×` zoomed magnifier loupe, horizontal center book-split line with gutter shadow trim preview, and `Live Filter Preview (P)`.
-- **Archival Flat-Field Illumination & Filters**: Downscaled LAB background surface normalization preserving ink/stamps, **Archival Color**, **Clean Grayscale**, and vectorized **Sauvola Adaptive B&W**.
-- **Crash-Safe Session & 1:1 Physical PDF Export**: WAL-mode SQLite + lossless PNG storage with drag-reorderable filmstrip, group-aware Undo, and `300 DPI` lossless `img2pdf` export mapped to exact `A3` (`297×420 mm`) or `A4` (`210×297 mm`) MediaBox dimensions.
+### Core Engineering Capabilities
+- **High-Throughput 4K UVC Pipeline**: Dynamic Windows DirectShow enumeration (`pygrabber`), deterministic `MJPG` FOURCC negotiation prior to `3840×2160 @ 30fps`, single-owner UVC property dispatch (`Auto Focus`, `Focus`, `Auto Exposure`, `Exposure`), and lock-free `LatestFrameSlot` buffering.
+- **Resilient Boundary & Spine Detection**: Multi-stage CIE `LAB` preprocessing, morphological closing to suppress ruled ledger grids, border-chroma separation for low-contrast desks, Huber-fitted sub-pixel corner refinement, and central luminance-valley book gutter detection.
+- **Precision Operator Canvas**: Hardware-accelerated `QGraphicsView` overlay featuring draggable 4-corner handles with a live `3.5×` magnifier loupe, an adjustable horizontal book-split guide with gutter-trim visualization, and real-time `Live Filter Preview (P)`.
+- **Archival Flat-Field Illumination & Enhancement**: Downscaled `LAB` background envelope normalization that removes lamp hotspots and vignetting without washing out ink or stamps, paired with **Archival Color**, **Clean Grayscale**, and vectorized **Sauvola Adaptive B&W**.
+- **Crash-Safe Session Persistence & 1:1 PDF Export**: WAL-mode SQLite + lossless PNG storage supporting drag-and-drop filmstrip reordering, group-aware Undo, and `300 DPI` lossless `img2pdf` output mapped to exact `A3` (`297 × 420 mm`) and `A4` (`210 × 297 mm`) MediaBox dimensions.
+
+### Operator Keyboard Shortcuts
+
+| Shortcut | Action |
+| :--- | :--- |
+| `Space` | Capture page (or save manually adjusted frozen frame) |
+| `F` | Toggle **Freeze & Adjust** at native 4K resolution |
+| `P` | Toggle **Live Filter Preview** (Color / Grayscale / Sauvola B&W) |
+| `R` | Reset corners and book spine guide to automatic detection |
+| `0` | Fit document canvas to viewport |
+| `Ctrl+Z` | Undo last capture (removes single page or both spread pages) |
+| `Del` | Remove selected page from filmstrip |
+| `Ctrl+E` | Export lossless 300 DPI multipage PDF |
 
 ---
 
