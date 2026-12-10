@@ -1,4 +1,4 @@
-# A3 Physical Service Register Digitizer (4K UVC Desktop Workstation)
+# A3 Overhead Book Scanner Software
 
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue)
 ![Qt 6 / PySide6](https://img.shields.io/badge/GUI-PySide6%20%2F%20Qt%206-41CD52)
@@ -103,7 +103,7 @@ pyinstaller `
   --clean `
   --windowed `
   --onefile `
-  --name "A3RegisterScanner" `
+  --name "A3OverheadBookScanner" `
   --collect-submodules pygrabber `
   --collect-submodules comtypes `
   --hidden-import img2pdf `
@@ -111,6 +111,6 @@ pyinstaller `
   main.py
 ```
 
-The standalone executable will be generated at `dist\A3RegisterScanner.exe`.
+The standalone executable will be generated at `dist\A3OverheadBookScanner.exe`.
 
-> **Packaging Tip:** For fastest cold-start times on workstation PCs, omit `--onefile` (using `--onedir` default) and zip or wrap `dist\A3RegisterScanner\` with Inno Setup.
+> **Packaging Tip:** For fastest cold-start times on workstation PCs, omit `--onefile` (using `--onedir` default) and zip or wrap `dist\A3OverheadBookScanner\` with Inno Setup.

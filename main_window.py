@@ -368,7 +368,7 @@ class MainWindow(QMainWindow):
         auto_start_camera: bool = True,
     ) -> None:
         super().__init__()
-        self.setWindowTitle("A3 Physical Service Register Digitizer — 4K UVC Workstation")
+        self.setWindowTitle("A3 Overhead Book Scanner Software — 4K UVC Workstation")
         self.resize(1460, 920)
         self.setMinimumSize(1160, 740)
 

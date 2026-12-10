@@ -24,7 +24,7 @@ def main() -> int:
         Qt.HighDpiScaleFactorRoundingPolicy.PassThrough
     )
     app = QApplication(sys.argv)
-    app.setApplicationName("A3 Register Scanner")
+    app.setApplicationName("A3 Overhead Book Scanner Software")
     app.setOrganizationName("A3Digitization")
 
     window = MainWindow()

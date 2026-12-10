@@ -202,7 +202,7 @@ def build_multipage_pdf(
         encoded_pages,
         layout_fun=_per_page_layout,
         title=title,
-        creator="A3 Register Scanner",
+        creator="A3 Overhead Book Scanner Software",
         producer="img2pdf lossless stream embedder",
     )
 
