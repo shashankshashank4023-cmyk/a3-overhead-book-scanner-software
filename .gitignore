@@ -1,0 +1,26 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+
+# Local session data & SQLite WAL files
+*.db
+*.db-wal
+*.db-shm
+sessions/
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
