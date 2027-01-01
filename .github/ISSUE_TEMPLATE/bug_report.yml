@@ -1,0 +1,28 @@
+name: Bug Report
+description: Report a camera, CV detection, session, or PDF export issue
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Launch `python main.py`
+        2. Select camera / mode ...
+        3. Observe error ...
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS (Windows 10/11, Linux), Python version, camera model/resolution, and logs.
+    validations:
+      required: false

@@ -1,0 +1,43 @@
+[project]
+name = "a3-overhead-book-scanner-software"
+version = "1.0.0"
+description = "Windows 10/11 desktop workstation for A3 overhead book & ledger digitization via 4K UVC capture, LAB flat-fielding, spine splitting, and 300 DPI PDF export."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "Shashank Gowda" }]
+keywords = ["opencv", "pyside6", "qt6", "document-scanner", "book-scanner", "pdf", "uvc", "computer-vision"]
+dependencies = [
+    "PySide6>=6.7.0",
+    "opencv-python>=4.10.0",
+    "numpy>=1.26.0",
+    "Pillow>=10.3.0",
+    "img2pdf>=0.5.1",
+    "PyMuPDF>=1.24.0",
+    "pygrabber>=0.2; platform_system == 'Windows'",
+    "comtypes>=1.4.0; platform_system == 'Windows'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.6.0",
+    "pyinstaller>=6.9.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/shashankshashank4023-cmyk/a3-overhead-book-scanner-software"
+Issues = "https://github.com/shashankshashank4023-cmyk/a3-overhead-book-scanner-software/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
